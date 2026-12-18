@@ -30,20 +30,49 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+Presentation tier decision: Use React for the presentation tier. It will display users, teams, activities, leaderboards, and workout suggestions. It will communicate with the backend through API requests and will not directly access MongoDB.
+Logic tier decision: Use Express and Node.js for the logic tier. It will expose REST API endpoints, validate incoming requests, handle application logic, and communicate with MongoDB.
+Data tier decision: Use MongoDB with Mongoose models for storing application data. User, Team, Activity, and Workout models will enforce required fields and data relationships.
+Activity tracking approach: Implement activity tracking through API endpoints that allow users to create and retrieve activities. Activities will connect users, teams, activity types, minutes, points, and dates. Invalid activity data will be rejected with an appropriate HTTP 400 response.
+Team management approach: Implement team creation and member management through backend API endpoints. Teams will have a required name, mascot, and members array. Invalid team creation requests will return HTTP 400.
+Leaderboard approach: Generate leaderboard entries using activity points associated with teams. Calculate each team's total points and return teams in descending order, including their rank, team name, and total points.
+Workout suggestions approach: Provide workout suggestions based on each user's activity patterns. Suggestions will include a title, focus, duration, difficulty, and a meaningful reason explaining why the workout is recommended.
 
 ## Test plan
 
 Record the commands you run and what each failure means.
 
-- Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
-- API command: `npm run test:api --prefix octofit-tracker/backend`
-- Frontend command: `npm test --prefix octofit-tracker/frontend`
-- Backend build command: `npm run build --prefix octofit-tracker/backend`
-- Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+Data-tier command: npm run test:data --prefix octofit-tracker/backend
+Baseline: 4 failed, 1 passed.
+User model does not enforce required name, email, and fitnessGoal fields.
+Team model does not enforce required name and mascot fields.
+Activity model does not enforce required fields and relationships.
+Workout model does not enforce focus, minutes, and difficulty.
+Seed data test passed, confirming representative data can be seeded idempotently.
+API command: npm run test:api --prefix octofit-tracker/backend
+Baseline: 4 failed.
+Activity API returns HTTP 501 instead of HTTP 400 for invalid input.
+Team API returns HTTP 501 instead of HTTP 400 for invalid input.
+Leaderboard API returns an empty array instead of correctly ranked teams.
+Workout suggestions are missing the expected meaningful reason.
+Frontend command: npm test --prefix octofit-tracker/frontend
+Baseline: 15 failed.
+The frontend pages currently display "Implementation pending" instead of actual application content.
+Activities, teams, leaderboard, and workout suggestions need meaningful empty states when no records are available.
+API failures must be displayed through accessible error messages using role="alert".
+Frontend components need to handle API responses and errors correctly.
+Backend build command: npm run build --prefix octofit-tracker/backend
+Baseline: PASSED.
+TypeScript compilation completed successfully with no errors.
+Frontend build command: npm run build --prefix octofit-tracker/frontend
+Baseline: PASSED.
+TypeScript compilation and Vite production build completed successfully.
+Overall baseline: 23 failing tests and 1 passing test across the three test suites. Both backend and frontend builds passed. These results will be compared against the final test results after implementation.
+Implementation order:
+Fix MongoDB models and required field validation.
+Implement activity tracking API functionality.
+Implement team creation and membership functionality.
+Implement leaderboard calculations and rankings.
+Implement workout suggestions with meaningful reasons.
+Implement React pages, API integration, empty states, and accessible error messages.
+Run all tests and both build commands again to verify the implementation.
